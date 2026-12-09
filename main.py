@@ -15,6 +15,10 @@ SENTENCE = (
 
 
 def main() -> None:
+    if not 1 <= len(SENTENCE) <= 240:
+        raise ValueError("entry must be 1-240 characters")
+    if SENTENCE.count(".") != 1:
+        raise ValueError("entry must be exactly one sentence")
     try:
         out_dir = "/output"
         os.makedirs(out_dir, exist_ok=True)
